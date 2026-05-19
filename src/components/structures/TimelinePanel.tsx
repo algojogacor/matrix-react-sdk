@@ -1034,8 +1034,8 @@ class TimelinePanel extends React.Component<IProps, IState> {
      * Whether a fully_read marker should be send.
      */
     private shouldSendFullyReadMarker(fullyReadMarkerEventId: string | null): fullyReadMarkerEventId is string {
-        if (!this.state.readMarkerEventId) {
-            // Nothing that can be send.
+        if (!this.state.readMarkerEventId || !fullyReadMarkerEventId?.trim()) {
+            // Nothing that can be send, or the marker event ID is empty.
             return false;
         }
 
